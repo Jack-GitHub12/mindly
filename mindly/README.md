@@ -1,69 +1,107 @@
-# React + TypeScript + Vite
+# Mindly - Habit Replacement Game
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**🏆 Iowa State Ivy Business Hackathon Submission**
 
-Currently, two official plugins are available:
+Transform your digital habits from scrolling into growth with Mindly, the world's first habit-replacement game.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🌸 What is Mindly?
 
-## Expanding the ESLint configuration
+Mindly is designed for that exact moment of weakness when you reach for your phone. Instead of mindlessly scrolling, you're met with your personal Mind Garden where you can:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Complete micro-challenges** in vocabulary, puzzles, breathing exercises, or journaling
+- **Earn Essence** rewards for positive actions
+- **Grow your garden** with beautiful flowers, trees, and wildlife
+- **Build streaks** and track your progress
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🚀 Features
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+### Core Gameplay Loop
+1. **Focus Bloom** - Click the central bloom when you feel the urge to scroll
+2. **Choose Challenge** - Pick from 4 types of 1-2 minute micro-challenges:
+   - 📚 **Vocabulary**: Learn new words (60s, 3 essence)
+   - 🧩 **Puzzles**: Solve spatial reasoning puzzles (45s, 4 essence)
+   - 🧘 **Breathing**: Guided mindfulness exercises (60s, 2 essence)
+   - 📝 **Journaling**: Daily reflection prompts (90s, 5 essence)
+3. **Earn Essence** - Get immediate rewards for completion
+4. **Grow Garden** - Use essence to plant flowers (5), trees (15), or wildlife (10)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Progress Tracking
+- **Streak System**: Build consecutive day streaks
+- **Essence Counter**: Track your total rewards
+- **Garden Growth**: Visual representation of your progress
+- **Challenge History**: See your total completed challenges
+
+## 🎮 How to Play
+
+1. Open Mindly when you feel the urge to scroll
+2. Click the glowing Focus Bloom in the center
+3. Choose a micro-challenge that appeals to you
+4. Complete it within the time limit
+5. Earn essence and watch your garden grow!
+
+## 💻 Development
+
+### Getting Started
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Visit `http://localhost:5174` to see the app.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Tech Stack
+- **React 18** with TypeScript
+- **Vite** for fast development
+- **CSS3** with modern animations and gradients
+- **Local Storage** for progress persistence
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Project Structure
 ```
+src/
+├── components/
+│   ├── MindGarden.tsx       # Main garden visualization
+│   ├── FocusBloom.tsx       # Central interaction point
+│   ├── ChallengeModal.tsx   # Challenge selection interface
+│   ├── GardenItemComponent.tsx # Individual garden items
+│   └── challenges/
+│       ├── VocabularyChallenge.tsx
+│       ├── PuzzleChallenge.tsx
+│       ├── BreathingChallenge.tsx
+│       └── JournalChallenge.tsx
+├── types.ts                 # TypeScript interfaces
+└── App.tsx                  # Main app component
+```
+
+## 🌱 Philosophy
+
+**"Stop fighting your brain chemistry - partner with it."**
+
+Instead of restricting access like traditional digital wellness apps, Mindly redirects your natural craving for stimulation into productive, growth-oriented activities. Each micro-challenge is designed to:
+
+- Satisfy your need for immediate gratification
+- Provide genuine learning or mindfulness benefits
+- Build positive associations with productive activities
+- Create beautiful visual progress in your garden
+
+## 🎯 Impact
+
+Transform 30 minutes of daily scrolling into:
+- **182 hours per year** of learning and growth
+- Improved vocabulary and problem-solving skills
+- Better mindfulness and emotional awareness
+- A beautiful digital garden representing your progress
+
+## 🏆 Hackathon Details
+
+This project was developed for the **Iowa State Ivy Business Hackathon** as an innovative solution to digital wellness and habit transformation. Our approach combines gamification, behavioral psychology, and instant gratification redirection to create a sustainable alternative to doom scrolling.
+
+### Competition Focus
+- **Problem**: Digital addiction and unproductive screen time
+- **Solution**: Habit replacement through gamified micro-learning
+- **Innovation**: First app to redirect rather than restrict phone usage impulses
+
+---
+
+**Ready to stop scrolling and start growing?** 🌸✨
+
+*Developed for Iowa State Ivy Business Hackathon*
