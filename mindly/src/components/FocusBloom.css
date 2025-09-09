@@ -1,0 +1,135 @@
+.focus-bloom-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.focus-bloom {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 0 auto;
+}
+
+.focus-bloom:hover {
+  transform: scale(1.1);
+}
+
+.focus-bloom.glowing {
+  animation: bloom-pulse 0.3s ease-out;
+}
+
+.bloom-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+  z-index: 2;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+  animation: gentle-glow 2s ease-in-out infinite alternate;
+}
+
+.bloom-petals {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.petal {
+  position: absolute;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+  animation: float 3s ease-in-out infinite;
+}
+
+.petal-1 {
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  animation-delay: 0s;
+}
+
+.petal-2 {
+  top: 25%;
+  right: 15%;
+  animation-delay: 0.5s;
+}
+
+.petal-3 {
+  top: 60%;
+  right: 25%;
+  animation-delay: 1s;
+}
+
+.petal-4 {
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  animation-delay: 1.5s;
+}
+
+.petal-5 {
+  top: 60%;
+  left: 25%;
+  animation-delay: 2s;
+}
+
+.petal-6 {
+  top: 25%;
+  left: 15%;
+  animation-delay: 2.5s;
+}
+
+.focus-bloom:hover .petal {
+  transform: scale(1.2);
+}
+
+.focus-prompt {
+  margin-top: 1rem;
+  color: white;
+  font-size: 1rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  opacity: 0.9;
+}
+
+@keyframes bloom-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); box-shadow: 0 0 30px rgba(255, 255, 255, 0.6); }
+  100% { transform: scale(1); }
+}
+
+@keyframes gentle-glow {
+  0% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.6); }
+  100% { text-shadow: 0 0 30px rgba(255, 255, 255, 1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-3px) rotate(1deg); }
+  66% { transform: translateY(2px) rotate(-1deg); }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .focus-bloom {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .bloom-center {
+    font-size: 1.5rem;
+  }
+  
+  .petal {
+    font-size: 1.2rem;
+  }
+  
+  .focus-prompt {
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,83 @@
+.garden-item {
+  position: absolute;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  user-select: none;
+  z-index: 10;
+}
+
+.garden-item:hover {
+  transform: scale(1.1);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+}
+
+.item-emoji {
+  display: block;
+  transition: all 0.3s ease;
+  animation: gentle-sway 4s ease-in-out infinite;
+}
+
+.garden-item-flower .item-emoji {
+  animation: flower-dance 3s ease-in-out infinite;
+}
+
+.garden-item-tree .item-emoji {
+  animation: tree-sway 5s ease-in-out infinite;
+}
+
+.garden-item-wildlife .item-emoji {
+  animation: wildlife-hop 2s ease-in-out infinite;
+}
+
+.item-level {
+  font-size: 0.7rem;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 0.2rem 0.4rem;
+  border-radius: 10px;
+  margin-top: 0.2rem;
+  backdrop-filter: blur(5px);
+}
+
+@keyframes gentle-sway {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(2deg); }
+  75% { transform: rotate(-2deg); }
+}
+
+@keyframes flower-dance {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  33% { transform: rotate(3deg) scale(1.05); }
+  66% { transform: rotate(-3deg) scale(0.95); }
+}
+
+@keyframes tree-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(1deg); }
+}
+
+@keyframes wildlife-hop {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+/* Level-based scaling */
+.garden-item .item-emoji {
+  filter: brightness(1);
+}
+
+.garden-item:hover .item-emoji {
+  filter: brightness(1.2);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .garden-item {
+    transform: scale(0.9);
+  }
+  
+  .garden-item:hover {
+    transform: scale(1);
+  }
+}

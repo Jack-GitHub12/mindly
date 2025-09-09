@@ -1,0 +1,138 @@
+.mind-garden {
+  width: 100%;
+  max-width: 800px;
+  height: 600px;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(180deg, #87CEEB 0%, #98FB98 50%, #8FBC8F 100%);
+}
+
+.garden-canvas {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.sky-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: linear-gradient(180deg, 
+    #87CEEB 0%, 
+    #B0E0E6 30%, 
+    #F0F8FF 60%,
+    #E6F3FF 100%
+  );
+}
+
+.ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(180deg, 
+    #9ACD32 0%,
+    #8FBC8F 50%,
+    #228B22 100%
+  );
+  border-top: 3px solid #90EE90;
+}
+
+.planting-area {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 15px;
+  padding: 1rem;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.planting-area h3 {
+  color: #2F4F4F;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.planting-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.plant-btn {
+  background: linear-gradient(135deg, #98FB98, #90EE90);
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #2F4F4F;
+  font-weight: 500;
+  border: 2px solid transparent;
+}
+
+.plant-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #90EE90, #98FB98);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.plant-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Garden animations */
+.mind-garden::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  animation: sparkle 3s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes sparkle {
+  0% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .mind-garden {
+    height: 500px;
+    margin: 0 1rem;
+  }
+  
+  .planting-area {
+    bottom: 10px;
+    right: 10px;
+    padding: 0.8rem;
+  }
+  
+  .planting-area h3 {
+    font-size: 0.8rem;
+  }
+  
+  .plant-btn {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.7rem;
+  }
+}
